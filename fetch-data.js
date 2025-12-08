@@ -1,26 +1,37 @@
-document.addEventListener("DOMContentLoaded", function () {
+async function fetchUserData() {
+    // ---- Define API URL ----
+    const apiUrl = 'https://jsonplaceholder.typicode.com/users';
 
-    // Select the list container where names will appear
-    const userList = document.getElementById("api-data");
+    // ---- Select the data container ----
+    const dataContainer = document.getElementById('api-data');
 
-    // Async function to fetch and display users
-    async function loadUsers() {
-        try {
-            const response = await fetch("https://jsonplaceholder.typicode.com/users");
-            const users = await response.json();
+    try {
+        // ---- Fetch data ----
+        const response = await fetch(apiUrl);
+        const users = await response.json();
 
-            // Loop through the users and add each name to the list
-            users.forEach(user => {
-                const li = document.createElement("li");
-                li.textContent = user.name;
-                userList.appendChild(li);
-            });
+        // ---- Clear loading message ----
+        dataContainer.innerHTML = '';
 
-        } catch (error) {
-            console.log("Error fetching users:", error);
-        }
+        // ---- Create user list ----
+        const userList = document.createElement('ul');
+
+        users.forEach(user => {
+            const li = document.createElement('li');
+            li.textContent = user.name; // display user name
+            userList.appendChild(li);
+        });
+
+        // ---- Add list to page ----
+        dataContainer.appendChild(userList);
+
+    } catch (error) {
+        // ---- Display error message ----
+        dataContainer.innerHTML = '';
+        dataContainer.textContent = 'Failed to load user data.';
+        console.error(error);
     }
+}
 
-    // Call the function
-    loadUsers();
-});
+// ---- Run when DOM loads ----
+document.addEventListener('DOMContentLoaded', fetchUserData);
